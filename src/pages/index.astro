@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { apps, studio } from '../data/apps';
+---
+<Base title={`${studio.name}: ${studio.tagline}`} description={`${studio.name} makes ${studio.tagline.toLowerCase()}.`}>
+  <section class="hero">
+    <img src="/modus-labs-icon.png" alt="Modus Labs logo" />
+    <h1>{studio.name}</h1>
+    <p>{studio.tagline}.</p>
+  </section>
+
+  <h2>Our apps</h2>
+  <div class="apps">
+    {apps.map((app) => (
+      <article class="app">
+        <img src={app.icon} alt="" />
+        <div>
+          <h3><a href={`/${app.slug}`}>{app.name}</a></h3>
+          <p>{app.summary}</p>
+          <div class="links">
+            <a href={`/${app.slug}`}>About {app.name}</a>
+            <a href={`/${app.slug}/privacy`}>Privacy policy</a>
+            <a href={`/${app.slug}/delete-account`}>Delete your account</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <h2>Contact</h2>
+  <p>Questions, support or feedback: <a href={`mailto:${studio.email}`}>{studio.email}</a></p>
+</Base>

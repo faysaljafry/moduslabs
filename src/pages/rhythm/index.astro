@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import { appBySlug } from '../../data/apps';
+import body from '../../content/rhythm/home.html?raw';
+const app = appBySlug('rhythm');
+---
+<Base app={app} title={`${app.name}: ${app.tagline.toLowerCase()}`} description={app.summary}>
+  <div class="app-head"><img src={app.icon} alt="Rhythm app icon" /><span class="muted">{app.platforms} app by Modus Labs</span></div>
+  <Fragment set:html={body} />
+</Base>
