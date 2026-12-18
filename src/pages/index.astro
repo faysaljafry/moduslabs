@@ -15,12 +15,12 @@ import { apps, studio } from '../data/apps';
       <article class="app">
         <img src={app.icon} alt="" />
         <div>
-          <h3><a href={`/${app.slug}`}>{app.name}</a></h3>
+          <h3><a href={app.url}>{app.name}</a></h3>
           <p>{app.summary}</p>
           <div class="links">
-            <a href={`/${app.slug}`}>About {app.name}</a>
-            <a href={`/${app.slug}/privacy`}>Privacy policy</a>
-            <a href={`/${app.slug}/delete-account`}>Delete your account</a>
+            <a href={app.url}>About {app.name}</a>
+            <a href={`${app.url}/privacy`}>Privacy policy</a>
+            <a href={`${app.url}/delete-account`}>Delete your account</a>
           </div>
         </div>
       </article>

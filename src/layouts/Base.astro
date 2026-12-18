@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
-import { studio, type AppEntry } from '../data/apps';
+import { studio } from '../data/apps';
 
-interface Props { title: string; description: string; app?: AppEntry }
-const { title, description, app } = Astro.props;
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -14,7 +14,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={app ? `/${app.slug}/favicon.png` : '/favicon.png'} />
+    <link rel="icon" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -22,27 +22,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <div class="top">
       <div class="top-inner">
-        {app ? (
-          <>
-            <img src={app.icon} alt="" />
-            <a class="brand" href={`/${app.slug}`}>{app.name}</a>
-            <span class="crumb">by <a href="/">{studio.name}</a></span>
-          </>
-        ) : (
-          <>
-            <img src="/modus-labs-icon.png" alt="" />
-            <a class="brand" href="/">{studio.name}</a>
-          </>
-        )}
+        <img src="/modus-labs-icon.png" alt="" />
+        <a class="brand" href="/">{studio.name}</a>
       </div>
     </div>
     <main>
       <slot />
     </main>
     <footer class="site">
-      {app && <a href={`/${app.slug}`}>{app.name}</a>}
-      {app && <a href={`/${app.slug}/privacy`}>Privacy policy</a>}
-      {app && <a href={`/${app.slug}/delete-account`}>Delete your account</a>}
       <a href="/">{studio.name}</a>
       <a href={`mailto:${studio.email}`}>{studio.email}</a>
     </footer>

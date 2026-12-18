@@ -11,3 +11,16 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
+
+# Rhythm's pages moved to their own site.
+[[redirects]]
+  from = "/rhythm"
+  to = "https://rhythm.moduslabs.co/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rhythm/*"
+  to = "https://rhythm.moduslabs.co/:splat"
+  status = 301
+  force = true

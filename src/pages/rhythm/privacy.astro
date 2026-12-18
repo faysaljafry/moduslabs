@@ -1,9 +1,0 @@
----
-import Base from '../../layouts/Base.astro';
-import { appBySlug } from '../../data/apps';
-import body from '../../content/rhythm/privacy.html?raw';
-const app = appBySlug('rhythm');
----
-<Base app={app} title="Rhythm privacy policy" description="How the Rhythm app collects, uses, shares and deletes your data.">
-  <Fragment set:html={body} />
-</Base>
