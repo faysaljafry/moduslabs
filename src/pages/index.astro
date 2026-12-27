@@ -1,49 +1,77 @@
 ---
 import Base from '../layouts/Base.astro';
-import { apps, studio } from '../data/apps';
+import { apps, studio, type AppEntry } from '../data/apps';
+
+const tint = (app: AppEntry) => `--accent: ${app.colors.accent}; --ink: ${app.colors.ink};`;
 ---
-<Base title={`${studio.name}: ${studio.tagline}`} description={`${studio.name} makes ${studio.tagline.toLowerCase()}: ${apps.map((a) => a.name).join(', ')}.`}>
-  <section class="hero">
-    <img src="/modus-labs-icon.png" alt="Modus Labs logo" />
-    <h1>{studio.name}</h1>
-    <p>{studio.tagline}.</p>
+<Base home title={`${studio.name}: ${studio.tagline}`} description={`${studio.name} makes ${studio.tagline.toLowerCase()}: ${apps.map((a) => a.name).join(', ')}.`}>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-wash" aria-hidden="true">
+      {apps.map((app, i) => <span style={`${tint(app)} --i: ${i};`}></span>)}
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">
+        <img src="/modus-labs-icon.png" alt="" width="22" height="22" />
+        {studio.name}
+      </p>
+      <h1 id="hero-title">{studio.tagline}.</h1>
+      <p class="lede">Every app we're making, and where each one stands.</p>
+
+      <nav class="dock glass" id="apps" aria-label="Our apps">
+        {apps.map((app) => (
+          <a href={`#${app.slug}`} class="dock-item" style={tint(app)}>
+            {app.icon ? (
+              <img src={app.icon} alt="" width="64" height="64" />
+            ) : (
+              <span class="letter" aria-hidden="true">{app.name.charAt(0)}</span>
+            )}
+            <span class="dock-label">{app.name}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
   </section>
 
-  <h2>Our apps</h2>
-  <p class="muted">Every app we're making, and where each one stands.</p>
-  <div class="apps">
-    {apps.map((app) => {
-      const l = app.links ?? {};
-      const title = l.site ?? l.googlePlay;
-      return (
-        <article class="app" id={app.slug}>
-          {app.icon ? (
-            <img src={app.icon} alt="" width="60" height="60" loading="lazy" />
-          ) : (
-            <span class="app-letter" aria-hidden="true">{app.name.charAt(0)}</span>
-          )}
-          <div>
-            <h3>{title ? <a href={title}>{app.name}</a> : app.name}</h3>
-            <p class="tagline">{app.tagline}</p>
-            <p>{app.summary}</p>
+  {apps.map((app, i) => {
+    const l = app.links ?? {};
+    const hasLinks = Boolean(l.site || l.googlePlay || l.privacy || l.deleteAccount);
+    return (
+      <section class:list={['app-section', { flip: i % 2 === 1 }]} id={app.slug} style={tint(app)} aria-labelledby={`${app.slug}-name`}>
+        <div class="app-inner">
+          <div class="app-art" aria-hidden="true">
+            {app.icon ? (
+              <img src={app.icon} alt="" width="192" height="192" loading="lazy" />
+            ) : (
+              <span class="letter">{app.name.charAt(0)}</span>
+            )}
+          </div>
+          <div class="app-copy panel">
             <p class="meta">
-              <span class={`status status-${app.status}`}>{app.statusLabel}</span>
-              <span>{app.platforms}</span>
+              <span class={`status status-${app.status}`}><span class="dot" aria-hidden="true"></span>{app.statusLabel}</span>
+              <span class="platforms">{app.platforms}</span>
             </p>
-            {(l.site || l.googlePlay || l.privacy || l.deleteAccount) && (
-              <div class="links">
-                {l.googlePlay && <a href={l.googlePlay}>Get it on Google Play</a>}
-                {l.site && <a href={l.site}>Visit {app.name}'s site</a>}
-                {l.privacy && <a href={l.privacy}>Privacy policy</a>}
-                {l.deleteAccount && <a href={l.deleteAccount}>Delete your account</a>}
+            <h2 id={`${app.slug}-name`}>{app.name}</h2>
+            <p class="tagline">{app.tagline}</p>
+            <p class="summary">{app.summary}</p>
+            {hasLinks && (
+              <div class="actions">
+                {l.googlePlay && <a class="btn primary" href={l.googlePlay}>Get it on Google Play</a>}
+                {l.site && <a class:list={['btn', { primary: !l.googlePlay }]} href={l.site}>Visit {app.name}'s site</a>}
+                {l.privacy && <a class="btn" href={l.privacy}>Privacy policy</a>}
+                {l.deleteAccount && <a class="btn" href={l.deleteAccount}>Delete your account</a>}
               </div>
             )}
           </div>
-        </article>
-      );
-    })}
-  </div>
+        </div>
+      </section>
+    );
+  })}
 
-  <h2>Contact</h2>
-  <p>Questions, support or feedback: <a href={`mailto:${studio.email}`}>{studio.email}</a></p>
+  <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <div class="contact panel">
+      <h2 id="contact-title">Contact</h2>
+      <p>Questions, support or feedback: <a href={`mailto:${studio.email}`}>{studio.email}</a></p>
+      <a class="btn primary brand" href={`mailto:${studio.email}`}>Email {studio.name}</a>
+    </div>
+  </section>
 </Base>

@@ -1,50 +1,108 @@
 ---
 import '../styles/global.css';
-import { studio, type AppEntry } from '../data/apps';
+import { apps, studio, type AppEntry } from '../data/apps';
 
-interface Props { title: string; description: string; app?: AppEntry }
-const { title, description, app } = Astro.props;
+interface Props {
+  title: string;
+  description: string;
+  app?: AppEntry;
+  /** The studio home page lays out its own full-width sections. */
+  home?: boolean;
+}
+const { title, description, app, home = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// On the home page the nav jumps within the page; elsewhere it goes back to it.
+const base = home ? '' : '/';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={app ? `/${app.slug}/favicon.png` : '/favicon.png'} />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
   </head>
-  <body>
-    <div class="top">
-      <div class="top-inner">
-        {app ? (
-          <>
-            <img src={app.icon} alt="" />
-            <a class="brand" href={`/${app.slug}`}>{app.name}</a>
-            <span class="crumb">by <a href="/">{studio.name}</a></span>
-          </>
-        ) : (
-          <>
-            <img src="/modus-labs-icon.png" alt="" />
-            <a class="brand" href="/">{studio.name}</a>
-          </>
+  <body class={home ? 'is-home' : 'is-page'}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav-wrap">
+      <nav class="nav glass" aria-label="Main">
+        <a class="nav-brand" href={home ? '#top' : '/'}>
+          <img src="/modus-labs-icon.png" alt="" width="28" height="28" />
+          <span>{studio.name}</span>
+        </a>
+        {app && (
+          <span class="nav-crumb" aria-label="You are on">
+            <span aria-hidden="true">/</span>
+            <a href={`/${app.slug}`}>{app.name}</a>
+          </span>
         )}
-      </div>
-    </div>
-    <main>
-      <slot />
-    </main>
+        <ul class="nav-apps" aria-label="Apps">
+          {apps.map((a) => (
+            <li><a href={`${base}#${a.slug}`} data-section={a.slug}>{a.name}</a></li>
+          ))}
+        </ul>
+        <a class="nav-cta" href={`${base}#contact`} data-section="contact">Contact</a>
+      </nav>
+    </header>
+
+    {home ? (
+      <main id="main"><slot /></main>
+    ) : (
+      <main id="main" class="doc"><slot /></main>
+    )}
+
     <footer class="site">
-      {app && <a href={`/${app.slug}`}>{app.name}</a>}
-      {app && <a href={`/${app.slug}/privacy`}>Privacy policy</a>}
-      {app && <a href={`/${app.slug}/delete-account`}>Delete your account</a>}
-      <a href="/">{studio.name}</a>
-      <a href={`mailto:${studio.email}`}>{studio.email}</a>
+      <div class="site-inner">
+        <span>© {new Date().getFullYear()} {studio.name}</span>
+        {app && <a href={`/${app.slug}`}>{app.name}</a>}
+        {app && <a href={`/${app.slug}/privacy`}>Privacy policy</a>}
+        {app && <a href={`/${app.slug}/delete-account`}>Delete your account</a>}
+        <a href="/">{studio.name}</a>
+        <a href={`mailto:${studio.email}`}>{studio.email}</a>
+      </div>
     </footer>
+
+    {home && (
+      <script is:inline>
+        // Light up the nav link for the section in view. No library, and it
+        // does nothing if IntersectionObserver is missing.
+        (function () {
+          var links = document.querySelectorAll('.nav [data-section]');
+          if (!('IntersectionObserver' in window) || !links.length) return;
+          var bySlug = {};
+          links.forEach(function (l) { bySlug[l.getAttribute('data-section')] = l; });
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              var link = bySlug[e.target.id];
+              if (!link || !e.isIntersecting) return;
+              links.forEach(function (l) { l.removeAttribute('aria-current'); });
+              link.setAttribute('aria-current', 'true');
+              // Keep the lit link in view in the nav's own scroller. This
+              // moves only that row, never the page, so it can't interrupt
+              // a scroll to a section.
+              var row = link.closest('.nav-apps');
+              if (row && row.scrollWidth > row.clientWidth) {
+                var left = link.offsetLeft - row.offsetLeft;
+                if (left < row.scrollLeft || left + link.offsetWidth > row.scrollLeft + row.clientWidth) {
+                  row.scrollLeft = left - 16;
+                }
+              }
+            });
+          }, { rootMargin: '-45% 0px -50% 0px' });
+          Object.keys(bySlug).forEach(function (id) {
+            var s = document.getElementById(id);
+            if (s) io.observe(s);
+          });
+        })();
+      </script>
+    )}
   </body>
 </html>
