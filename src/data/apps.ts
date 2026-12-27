@@ -19,6 +19,9 @@ export interface AppEntry {
   status: AppStatus;
   /** Short label shown on the card, e.g. "Coming soon to Google Play". */
   statusLabel: string;
+  /** Colours from the app's own brand. `accent` tints its section;
+   *  `ink` fills its buttons and must keep white text at 4.5:1 or more. */
+  colors: { accent: string; ink: string };
   links?: {
     site?: string;
     privacy?: string;
@@ -40,6 +43,7 @@ export const apps: AppEntry[] = [
     platforms: 'Android',
     status: 'coming-soon',
     statusLabel: 'Coming soon to Google Play',
+    colors: { accent: '#E0577F', ink: '#B8355E' },
     links: {
       site: 'https://rhythm.moduslabs.co',
       privacy: 'https://rhythm.moduslabs.co/privacy',
@@ -61,6 +65,7 @@ export const apps: AppEntry[] = [
     platforms: 'Android, and any phone browser to join',
     status: 'coming-soon',
     statusLabel: 'Coming soon to Google Play',
+    colors: { accent: '#6B5CF0', ink: '#4A3AD4' },
     links: {
       site: 'https://chaidown.moduslabs.co',
       privacy: 'https://chaidown.moduslabs.co/privacy',
@@ -77,6 +82,7 @@ export const apps: AppEntry[] = [
     platforms: 'Android and iPhone',
     status: 'in-development',
     statusLabel: 'In development',
+    colors: { accent: '#5E9A6B', ink: '#3E6B4A' },
     links: { site: 'https://cube.moduslabs.co' },
   },
   {
@@ -89,6 +95,7 @@ export const apps: AppEntry[] = [
     platforms: 'Android',
     status: 'in-development',
     statusLabel: 'In development',
+    colors: { accent: '#F2A03D', ink: '#9A5300' },
   },
   {
     slug: 'cradlesong',
@@ -99,6 +106,7 @@ export const apps: AppEntry[] = [
     platforms: 'Android and iPhone',
     status: 'in-development',
     statusLabel: 'In development',
+    colors: { accent: '#A99BE0', ink: '#5B4BB5' },
   },
   {
     slug: 'scrapbid',
@@ -110,6 +118,7 @@ export const apps: AppEntry[] = [
     platforms: 'Android',
     status: 'in-development',
     statusLabel: 'In development',
+    colors: { accent: '#D4A93C', ink: '#7E601F' },
   },
   {
     slug: 'nagira',
@@ -120,6 +129,7 @@ export const apps: AppEntry[] = [
     platforms: 'Windows, Android tablets and phones',
     status: 'in-development',
     statusLabel: 'In development',
+    colors: { accent: '#B88A1E', ink: '#7A1F2B' },
     links: { site: 'https://nagira.moduslabs.co' },
   },
 ];
