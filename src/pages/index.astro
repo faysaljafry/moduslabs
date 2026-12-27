@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { apps, studio } from '../data/apps';
 ---
-<Base title={`${studio.name}: ${studio.tagline}`} description={`${studio.name} makes ${studio.tagline.toLowerCase()}.`}>
+<Base title={`${studio.name}: ${studio.tagline}`} description={`${studio.name} makes ${studio.tagline.toLowerCase()}: ${apps.map((a) => a.name).join(', ')}.`}>
   <section class="hero">
     <img src="/modus-labs-icon.png" alt="Modus Labs logo" />
     <h1>{studio.name}</h1>
@@ -10,21 +10,38 @@ import { apps, studio } from '../data/apps';
   </section>
 
   <h2>Our apps</h2>
+  <p class="muted">Every app we're making, and where each one stands.</p>
   <div class="apps">
-    {apps.map((app) => (
-      <article class="app">
-        <img src={app.icon} alt="" />
-        <div>
-          <h3><a href={`/${app.slug}`}>{app.name}</a></h3>
-          <p>{app.summary}</p>
-          <div class="links">
-            <a href={`/${app.slug}`}>About {app.name}</a>
-            <a href={`/${app.slug}/privacy`}>Privacy policy</a>
-            <a href={`/${app.slug}/delete-account`}>Delete your account</a>
+    {apps.map((app) => {
+      const l = app.links ?? {};
+      const title = l.site ?? l.googlePlay;
+      return (
+        <article class="app" id={app.slug}>
+          {app.icon ? (
+            <img src={app.icon} alt="" width="60" height="60" loading="lazy" />
+          ) : (
+            <span class="app-letter" aria-hidden="true">{app.name.charAt(0)}</span>
+          )}
+          <div>
+            <h3>{title ? <a href={title}>{app.name}</a> : app.name}</h3>
+            <p class="tagline">{app.tagline}</p>
+            <p>{app.summary}</p>
+            <p class="meta">
+              <span class={`status status-${app.status}`}>{app.statusLabel}</span>
+              <span>{app.platforms}</span>
+            </p>
+            {(l.site || l.googlePlay || l.privacy || l.deleteAccount) && (
+              <div class="links">
+                {l.googlePlay && <a href={l.googlePlay}>Get it on Google Play</a>}
+                {l.site && <a href={l.site}>Visit {app.name}'s site</a>}
+                {l.privacy && <a href={l.privacy}>Privacy policy</a>}
+                {l.deleteAccount && <a href={l.deleteAccount}>Delete your account</a>}
+              </div>
+            )}
           </div>
-        </div>
-      </article>
-    ))}
+        </article>
+      );
+    })}
   </div>
 
   <h2>Contact</h2>
