@@ -15,6 +15,8 @@ export interface AppEntry {
   summary: string;
   /** Square icon in public/<slug>/. Without one, the card shows the first letter. */
   icon?: string;
+  /** Optional larger artwork for the app's own section, such as an animated SVG. */
+  art?: string;
   platforms: string;
   status: AppStatus;
   /** Short label shown on the card, e.g. "Coming soon to Google Play". */
@@ -62,6 +64,7 @@ export const apps: AppEntry[] = [
     summary:
       'A table game for chai, dinner and office lunch. Everyone flips their phone face down, and the first to pick it up is named on a card and gets the chai. Friends join from a QR code in their browser, with nothing to install.',
     icon: '/chaidown/icon.png',
+    art: '/chaidown/animated.svg',
     platforms: 'Android, and any phone browser to join',
     status: 'coming-soon',
     statusLabel: 'Coming soon to Google Play',
