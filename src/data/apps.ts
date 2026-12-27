@@ -113,16 +113,17 @@ export const apps: AppEntry[] = [
     colors: { accent: '#A99BE0', ink: '#5B4BB5' },
   },
   {
-    slug: 'scrapbid',
-    name: 'ScrapBid',
+    slug: 'scrapid',
+    name: 'Scrapid',
     tagline: 'Scrap rates and bidding for phone board dealers',
     summary:
       'Daily scrap rates, an IC checker, a lot calculator and a bidding market for Pakistan’s dead-phone and board dealers.',
-    icon: '/scrapbid/icon.png',
+    icon: '/scrapid/icon.png',
     platforms: 'Android',
     status: 'in-development',
     statusLabel: 'In development',
     colors: { accent: '#D4A93C', ink: '#7E601F' },
+    links: { site: 'https://scrapid.moduslabs.co' },
   },
   {
     slug: 'nagira',
