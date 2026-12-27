@@ -29,6 +29,14 @@ const base = home ? '' : '/';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <script is:inline>
+      // Turn on scroll animations only when the browser can run them and the
+      // person hasn't asked for less motion. Without this class every section
+      // simply shows, so nothing is ever hidden by mistake.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
   </head>
   <body class={home ? 'is-home' : 'is-page'}>
     <a class="skip" href="#main">Skip to content</a>
@@ -69,6 +77,21 @@ const base = home ? '' : '/';
         <a href={`mailto:${studio.email}`}>{studio.email}</a>
       </div>
     </footer>
+
+    <script is:inline>
+      // Reveal each marked block the first time it scrolls into view.
+      (function () {
+        if (!document.documentElement.classList.contains('motion')) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('is-visible');
+            io.unobserve(e.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      })();
+    </script>
 
     {home && (
       <script is:inline>
