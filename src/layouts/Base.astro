@@ -85,8 +85,15 @@ const base = home ? '' : '/';
               if (!link || !e.isIntersecting) return;
               links.forEach(function (l) { l.removeAttribute('aria-current'); });
               link.setAttribute('aria-current', 'true');
-              if (link.scrollIntoView && link.closest('.nav-apps')) {
-                link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+              // Keep the lit link in view in the nav's own scroller. This
+              // moves only that row, never the page, so it can't interrupt
+              // a scroll to a section.
+              var row = link.closest('.nav-apps');
+              if (row && row.scrollWidth > row.clientWidth) {
+                var left = link.offsetLeft - row.offsetLeft;
+                if (left < row.scrollLeft || left + link.offsetWidth > row.scrollLeft + row.clientWidth) {
+                  row.scrollLeft = left - 16;
+                }
               }
             });
           }, { rootMargin: '-45% 0px -50% 0px' });
