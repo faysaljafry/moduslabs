@@ -15,12 +15,21 @@ as a plain static site, hosted on Netlify.
 
 ## Adding an app
 
-1. Add an entry to `src/data/apps.ts` (name, slug, summary, icon).
-2. Put its icon and favicon in `public/<slug>/`.
-3. Add `src/pages/<slug>/index.astro`, `privacy.astro` and `delete-account.astro`,
-   copying Rhythm's as a starting point.
+Each app's own pages (home, privacy policy, account deletion) live in that
+app's repo and are served on its own subdomain, such as `rhythm.moduslabs.co`.
+This site only lists the apps and links to those pages.
 
-List an app only once its pages are real.
+1. Add an entry to `src/data/apps.ts`: name, tagline, a one-line summary taken
+   from the app's own site or README, platforms, status and its links.
+2. Put a square icon in `public/<slug>/icon.png` (192 px is plenty). Without
+   one, the card shows the app's first letter.
+3. Add a link only once the page behind it is live, so the list has no dead
+   links. When an app goes live on Google Play, set `status: 'available'` and
+   add `links.googlePlay`.
+
+The `/rhythm` pages on this site are the first Rhythm pages. Rhythm's own site
+at `rhythm.moduslabs.co` has replaced them; they stay here so older links keep
+working.
 
 ## Rhythm account deletion
 
@@ -49,3 +58,7 @@ npm run build    # writes dist/
 
 Netlify, free plan (commercial use allowed). Build command `npm run build`,
 publish directory `dist`; both are in `netlify.toml`.
+
+Cloudflare Workers Builds is also connected to this repo. `wrangler.jsonc`
+tells it to publish `dist` as static files, and `public/_headers` repeats the
+security headers from `netlify.toml` for it.

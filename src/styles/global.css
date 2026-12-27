@@ -44,6 +44,14 @@ footer.site a { color: var(--muted); }
 .app h3 a { color: var(--fg); text-decoration: none; }
 .app p { margin: 2px 0 8px; color: var(--muted); }
 .app .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 15px; }
+.app > div { min-width: 0; }
+.app p.tagline { margin: 0 0 4px; color: var(--fg); font-weight: 550; }
+.app p.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; margin: 0 0 10px; }
+.app-letter { width: 60px; height: 60px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--brand); color: #fff; font-weight: 700; font-size: 26px; }
+@media (prefers-color-scheme: dark) { .app-letter { background: var(--line); } }
+.status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); background: var(--bg); color: var(--muted); }
+.status-available { color: var(--teal); border-color: var(--teal); }
+.status-coming-soon { color: var(--teal); }
 .app-head { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 .app-head img { width: 64px; height: 64px; border-radius: 16px; }
 

@@ -1,0 +1,20 @@
+{
+  // How Cloudflare publishes this site. Without this file `wrangler deploy`
+  // makes one up on every build, and `wrangler preview`, which runs for every
+  // branch but main, fails because it needs the "previews" block below.
+  // Same setup as Rhythm's site (rhythm repo, website/wrangler.jsonc).
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "moduslabs",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  // Every page is a static file, so there is no server code ("main").
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true }
+  },
+  "previews": {}
+}
