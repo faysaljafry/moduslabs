@@ -130,6 +130,7 @@ export const apps: AppEntry[] = [
     tagline: 'Software for jewellers and goldsmiths',
     summary:
       'Nagira runs a jeweller’s counter and keeps its books in gold as well as rupees: bills in tola and grams, old gold, karigar gold and udhaar, in Urdu or English, with or without internet.',
+    icon: '/nagira/icon.png',
     platforms: 'Windows, Android tablets and phones',
     status: 'in-development',
     statusLabel: 'In development',
