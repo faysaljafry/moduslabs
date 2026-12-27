@@ -15,6 +15,8 @@ export interface AppEntry {
   summary: string;
   /** Square icon in public/<slug>/. Without one, the card shows the first letter. */
   icon?: string;
+  /** Optional larger artwork for the app's own section, such as an animated SVG. */
+  art?: string;
   platforms: string;
   status: AppStatus;
   /** Short label shown on the card, e.g. "Coming soon to Google Play". */
@@ -62,6 +64,7 @@ export const apps: AppEntry[] = [
     summary:
       'A table game for chai, dinner and office lunch. Everyone flips their phone face down, and the first to pick it up is named on a card and gets the chai. Friends join from a QR code in their browser, with nothing to install.',
     icon: '/chaidown/icon.png',
+    art: '/chaidown/animated.svg',
     platforms: 'Android, and any phone browser to join',
     status: 'coming-soon',
     statusLabel: 'Coming soon to Google Play',
@@ -103,22 +106,24 @@ export const apps: AppEntry[] = [
     tagline: 'Lullabies in your own voice',
     summary:
       'A sleep helper for parents. When the phone hears a baby crying, it plays a lullaby recorded in a parent’s own voice, and in the morning it writes a short note about the night for the other parent. It is not a baby monitor.',
+    icon: '/cradlesong/icon.png',
     platforms: 'Android and iPhone',
     status: 'in-development',
     statusLabel: 'In development',
     colors: { accent: '#A99BE0', ink: '#5B4BB5' },
   },
   {
-    slug: 'scrapbid',
-    name: 'ScrapBid',
+    slug: 'scrapid',
+    name: 'Scrapid',
     tagline: 'Scrap rates and bidding for phone board dealers',
     summary:
       'Daily scrap rates, an IC checker, a lot calculator and a bidding market for Pakistan’s dead-phone and board dealers.',
-    icon: '/scrapbid/icon.png',
+    icon: '/scrapid/icon.png',
     platforms: 'Android',
     status: 'in-development',
     statusLabel: 'In development',
     colors: { accent: '#D4A93C', ink: '#7E601F' },
+    links: { site: 'https://scrapid.moduslabs.co' },
   },
   {
     slug: 'nagira',
@@ -126,6 +131,7 @@ export const apps: AppEntry[] = [
     tagline: 'Software for jewellers and goldsmiths',
     summary:
       'Nagira runs a jeweller’s counter and keeps its books in gold as well as rupees: bills in tola and grams, old gold, karigar gold and udhaar, in Urdu or English, with or without internet.',
+    icon: '/nagira/icon.png',
     platforms: 'Windows, Android tablets and phones',
     status: 'in-development',
     statusLabel: 'In development',
