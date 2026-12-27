@@ -110,6 +110,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.022em; line-he
 .nav-cta[aria-current] { box-shadow: 0 0 0 2px var(--teal-dot); }
 
 @media (max-width: 760px) {
+  :root { --nav-h: 104px; }
   .nav { flex-wrap: wrap; border-radius: 26px; padding: 6px; row-gap: 4px; }
   .nav-brand { padding-left: 8px; }
   .nav-cta { margin-left: auto; }
