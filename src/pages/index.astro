@@ -34,7 +34,7 @@ const tint = (app: AppEntry) => `--accent: ${app.colors.accent}; --ink: ${app.co
 
   {apps.map((app, i) => {
     const l = app.links ?? {};
-    const hasLinks = Boolean(l.site || l.googlePlay || l.privacy || l.deleteAccount);
+    const hasLinks = Boolean(l.site || l.googlePlay);
     return (
       <section class:list={['app-section', { flip: i % 2 === 1 }]} id={app.slug} style={tint(app)} aria-labelledby={`${app.slug}-name`}>
         <div class="app-inner">
@@ -57,8 +57,6 @@ const tint = (app: AppEntry) => `--accent: ${app.colors.accent}; --ink: ${app.co
               <div class="actions">
                 {l.googlePlay && <a class="btn primary" href={l.googlePlay}>Get it on Google Play</a>}
                 {l.site && <a class:list={['btn', { primary: !l.googlePlay }]} href={l.site}>Visit {app.name}'s site</a>}
-                {l.privacy && <a class="btn" href={l.privacy}>Privacy policy</a>}
-                {l.deleteAccount && <a class="btn" href={l.deleteAccount}>Delete your account</a>}
               </div>
             )}
           </div>
