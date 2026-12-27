@@ -10,16 +10,16 @@ const tint = (app: AppEntry) => `--accent: ${app.colors.accent}; --ink: ${app.co
       {apps.map((app, i) => <span style={`${tint(app)} --i: ${i};`}></span>)}
     </div>
     <div class="hero-inner">
-      <p class="eyebrow">
+      <p class="eyebrow reveal">
         <img src="/modus-labs-icon.png" alt="" width="22" height="22" />
         {studio.name}
       </p>
-      <h1 id="hero-title">{studio.tagline}.</h1>
-      <p class="lede">Every app we're making, and where each one stands.</p>
+      <h1 id="hero-title" class="reveal" style="--d: 1;">{studio.tagline}.</h1>
+      <p class="lede reveal" style="--d: 2;">Every app we're making, and where each one stands.</p>
 
-      <nav class="dock glass" id="apps" aria-label="Our apps">
-        {apps.map((app) => (
-          <a href={`#${app.slug}`} class="dock-item" style={tint(app)}>
+      <nav class="dock glass reveal" id="apps" aria-label="Our apps" style="--d: 3;">
+        {apps.map((app, i) => (
+          <a href={`#${app.slug}`} class="dock-item pop" style={`${tint(app)} --d: ${i + 4};`}>
             {app.icon ? (
               <img src={app.icon} alt="" width="64" height="64" />
             ) : (
@@ -38,14 +38,14 @@ const tint = (app: AppEntry) => `--accent: ${app.colors.accent}; --ink: ${app.co
     return (
       <section class:list={['app-section', { flip: i % 2 === 1 }]} id={app.slug} style={tint(app)} aria-labelledby={`${app.slug}-name`}>
         <div class="app-inner">
-          <div class="app-art" aria-hidden="true">
+          <div class="app-art reveal" aria-hidden="true">
             {app.icon ? (
               <img src={app.icon} alt="" width="192" height="192" loading="lazy" />
             ) : (
               <span class="letter">{app.name.charAt(0)}</span>
             )}
           </div>
-          <div class="app-copy panel">
+          <div class="app-copy panel reveal" style="--d: 1;">
             <p class="meta">
               <span class={`status status-${app.status}`}><span class="dot" aria-hidden="true"></span>{app.statusLabel}</span>
               <span class="platforms">{app.platforms}</span>
@@ -68,7 +68,7 @@ const tint = (app: AppEntry) => `--accent: ${app.colors.accent}; --ink: ${app.co
   })}
 
   <section class="contact-section" id="contact" aria-labelledby="contact-title">
-    <div class="contact panel">
+    <div class="contact panel reveal">
       <h2 id="contact-title">Contact</h2>
       <p>Questions, support or feedback: <a href={`mailto:${studio.email}`}>{studio.email}</a></p>
       <a class="btn primary brand" href={`mailto:${studio.email}`}>Email {studio.name}</a>
