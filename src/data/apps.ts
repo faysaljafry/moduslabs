@@ -106,6 +106,7 @@ export const apps: AppEntry[] = [
     tagline: 'Lullabies in your own voice',
     summary:
       'A sleep helper for parents. When the phone hears a baby crying, it plays a lullaby recorded in a parent’s own voice, and in the morning it writes a short note about the night for the other parent. It is not a baby monitor.',
+    icon: '/cradlesong/icon.png',
     platforms: 'Android and iPhone',
     status: 'in-development',
     statusLabel: 'In development',
