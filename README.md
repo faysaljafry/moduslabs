@@ -58,3 +58,7 @@ npm run build    # writes dist/
 
 Netlify, free plan (commercial use allowed). Build command `npm run build`,
 publish directory `dist`; both are in `netlify.toml`.
+
+Cloudflare Workers Builds is also connected to this repo. `wrangler.jsonc`
+tells it to publish `dist` as static files, and `public/_headers` repeats the
+security headers from `netlify.toml` for it.
